@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Choose Operator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex; justify-content: center; align-items: center;
+      min-height: 100vh; margin: 0; background: #f4f4f9;
+    }
+    .card {
+      display: inline-block; background: #fff; padding: 50px 40px;
+      border-radius: 12px; outline: 1px solid #e5e5e9;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08); text-align: center;
+      min-width: 320px;
+    }
+    h1 { margin: 0 0 18px; font-size: 20px; }
+    .grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 30px;
+      margin-top: 10px;
+    }
+    a.op-btn {
+      display: inline-block; padding: 35px 20px; border-radius: 10px;
+      text-decoration: none; background: #0000FF; color: #fff; font-weight: bold;
+    }
+    a.op-btn:hover { background: #005ec7; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>What Operator do you want to use?</h1>
+    <div class="grid">
+      <a class="op-btn" href="{{ url_for('calc_fixed', opkey='add') }}">Addition (+)</a>
+      <a class="op-btn" href="{{ url_for('calc_fixed', opkey='sub') }}">Subtraction (-)</a>
+      <a class="op-btn" href="{{ url_for('calc_fixed', opkey='mul') }}">Multiplication (*)</a>
+      <a class="op-btn" href="{{ url_for('calc_fixed', opkey='div') }}">Division (/)</a>
+      <a class="op-btn" href="{{ url_for('calc_fixed', opkey='mod') }}">Modulus (%)</a>
+      <a class="op-btn" href="{{ url_for('calc_fixed', opkey='floordiv') }}">Floor Div (//)</a>
+      <a class="op-btn" href="{{ url_for('calc_fixed', opkey='exp') }}">Exponent (**)</a>
+    </div>
+  </div>
+</body>
+</html>

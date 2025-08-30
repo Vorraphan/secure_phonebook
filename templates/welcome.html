@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Welcome, {{ username }}!</h1>
+<p>You are now logged in.</p>
+<div class="row">
+  <a class="btn btn-primary btn-inline" href="{{ url_for('profile') }}">Profile</a>
+  <a class="btn btn-danger btn-inline" href="{{ url_for('logout') }}">Logout</a>
+</div>
+{% endblock %}

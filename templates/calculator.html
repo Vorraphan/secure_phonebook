@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Python Operators Calculator</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #f4f4f9;
+      margin: 0;
+    }
+
+    .calc-box {
+      display: inline-block;       /* shrink-to-fit */
+      background: #fff;
+      padding: 22px 28px;
+      border-radius: 12px;
+      outline: 1px solid #e5e5e9;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      text-align: center;          /* center labels + form */
+    }
+
+    h2 { margin: 0 0 18px; }
+
+    .field { margin: 12px 0; }
+
+    label { display: block; margin-bottom: 6px; font-weight: bold; }
+
+    /* Centered input boxes */
+    .textbox {
+      font-size: 16px;
+      padding: 7px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      width: 10ch;            /* fits 10 characters */
+      margin: 0 auto;         /* center horizontally */
+      display: block;
+      text-align: center;     /* text inside centered */
+    }
+
+    .op-select {
+      font-size: 16px;
+      padding: 7px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      width: 10ch;
+      margin: 0 auto;
+      display: block;
+      text-align: center;
+    }
+
+    .calc-btn {
+      width: 10ch;
+      padding: 8px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      background: #007bff;
+      color: #fff;
+      cursor: pointer;
+      margin: 14px auto 0 auto;
+      display: block;
+    }
+    .calc-btn:hover { background: #0056b3; }
+
+    .result {
+      margin-top: 14px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <div class="calc-box">
+    <h2>Python Operators Calculator</h2>
+
+    <form method="POST">
+      <div class="field">
+        <label for="num1">First Number</label>
+        <input
+          class="textbox"
+          type="text"
+          id="num1"
+          name="num1"
+          value="{{ num1 }}"
+          maxlength="10"
+          size="10"
+          inputmode="decimal"
+        />
+      </div>
+
+      <div class="field">
+        <label for="operation">Operation</label>
+        <select class="op-select" id="operation" name="operation">
+          <option value="+"  {% if operation == "+"  %}selected{% endif %}>+</option>
+          <option value="-"  {% if operation == "-"  %}selected{% endif %}>-</option>
+          <option value="*"  {% if operation == "*"  %}selected{% endif %}>*</option>
+          <option value="/"  {% if operation == "/"  %}selected{% endif %}>/</option>
+          <option value="%"  {% if operation == "%"  %}selected{% endif %}>%</option>
+          <option value="//" {% if operation == "//" %}selected{% endif %}>//</option>
+          <option value="**" {% if operation == "**" %}selected{% endif %}>**</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="num2">Second Number</label>
+        <input
+          class="textbox"
+          type="text"
+          id="num2"
+          name="num2"
+          value="{{ num2 }}"
+          maxlength="10"
+          size="10"
+          inputmode="decimal"
+        />
+      </div>
+
+      <button class="calc-btn" type="submit">Calculate</button>
+    </form>
+
+    {% if result is not none %}
+      <div class="result">
+        {{ num1 }} {{ operation }} {{ num2 }} = {{ result }}
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>
